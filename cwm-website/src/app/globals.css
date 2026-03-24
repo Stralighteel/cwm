@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  /* === 기존 디자인 시스템 색상 === */
+  --color-bg: #fff;
+  --color-bg-secondary: #fafafa;
+  --color-bg-elevated: #f5f5f7;
+  --color-bg-card: #fff;
+  --color-bg-card-hover: #fafafa;
+  --color-bg-accent: #8b5cf614;
+
+  --color-text: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #6b6b6b;
+  --color-text-dim: #9a9a9a;
+
+  --color-primary: #8b5cf6;
+  --color-primary-light: #a78bfa;
+  --color-primary-dark: #7c3aed;
+  --color-accent: #ec4899;
+  --color-accent-blue: #3b82f6;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+
+  --color-border: #00000014;
+  --color-border-light: #0000001f;
+
+  /* === 타이포그래피 === */
+  --font-pretendard: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+
+  /* === 레이아웃 === */
+  --radius-lg: .5rem;
+  --radius-xl: .75rem;
+  --radius-full: 9999px;
+  --transition-base: .2s cubic-bezier(.4, 0, .2, 1);
+
+  /* === 카드 === */
+  --card-bg: #fff;
+  --card-border: #0000000f;
+  --card-shadow: 0 1px 3px #0000000d, 0 4px 12px #0000000d;
+  --card-shadow-hover: 0 4px 12px #00000014, 0 12px 32px #00000014;
+  --shadow-sm: 0 1px 2px #0000000a;
+  --shadow-md: 0 4px 12px #0000000f;
+  --shadow-glow: 0 0 20px #8b5cf633;
+  --shadow-glow-pink: 0 0 20px #ec489933;
+
+  /* === 그라데이션 === */
+  --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, #8b5cf626 0%, transparent 50%);
+  --gradient-text: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #3b82f6 100%);
+  --gradient-accent: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  --gradient-cta: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #3b82f6 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, #8b5cf61a 0%, transparent 50%);
+  --color-border-gradient: linear-gradient(135deg, #8b5cf666 0%, #ec489966 50%, #3b82f666 100%);
+}
+
+/* === 기본 설정 === */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-pretendard);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+main {
+  padding-bottom: 5rem;
+}
+
+/* === 커스텀 컴포넌트 클래스 (기존 디자인 시스템) === */
+
+/* 카드 */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  transition: all var(--transition-base);
+}
+
+.card-hover:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* 글래스 카드 */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-card-hover {
+  transition: all var(--transition-base);
+}
+
+.glass-card-hover:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* 버튼 */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  border: none;
+  padding: 12px 24px;
+  box-shadow: 0 2px 8px #8b5cf633;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px #8b5cf64d;
+}
+
+.btn-secondary {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-light);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-light);
+  box-shadow: var(--shadow-md);
+}
+
+/* 그라데이션 */
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, #8b5cf626 0%, transparent 50%),
+              linear-gradient(135deg, #fdf2f8 0%, #ede9fe 50%, #f0f9ff 100%);
+}
+
+.gradient-text,
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-accent {
+  background: var(--gradient-accent);
+}
+
+.gradient-cta {
+  background: var(--gradient-cta);
+}
+
+.gradient-glow {
+  background: var(--gradient-glow);
+}
+
+.gradient-border {
+  background: var(--color-bg);
+  border-radius: var(--radius-xl);
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  border-radius: inherit;
+  background: var(--color-border-gradient);
+  padding: 1px;
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+  mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+  -webkit-mask-clip: content-box, border-box;
+  mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 글로우 */
+.glow-purple {
+  box-shadow: var(--shadow-glow);
+}
+
+.glow-pink {
+  box-shadow: var(--shadow-glow-pink);
+}
+
+/* 애니메이션 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: 6s ease-in-out infinite float;
+}
+
+.animate-pulse-glow {
+  animation: 3s ease-in-out infinite pulse-glow;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: 5s infinite gradient-shift;
+}
+
+/* 섹션 공통 */
+.section-padding {
+  padding: 4rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-padding {
+    padding: 5rem 2rem;
+  }
+}
+
+/* Safe area for bottom nav */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
